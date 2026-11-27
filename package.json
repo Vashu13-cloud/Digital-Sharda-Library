@@ -1,0 +1,22 @@
+{
+  "name": "sharda-library-management",
+  "version": "3.0.0-rc.7.1",
+  "private": true,
+  "type": "commonjs",
+  "description": "Sharda Library management portal and Node.js backend with Supabase PostgreSQL and email/SMS OTP.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check:syntax": "node --check server.js && node --check extension-storage.js && node --check app.js && node --check scripts/check-supabase-schema.js",
+    "check:schema": "node scripts/check-supabase-schema.js",
+    "test:api": "node tests/schema-migration-check.js && node tests/api-smoke.js && node tests/production-guard.js",
+    "test": "npm run test:api"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1"
+  }
+}
